@@ -1,0 +1,1373 @@
+/*--------------------------------------------------------------
+# Font & Color Variables
+# Help: https://bootstrapmade.com/color-system/
+--------------------------------------------------------------*/
+/* Fonts */
+:root {
+    --default-font: "Open Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+    --heading-font: "Marcellus", sans-serif;
+    --nav-font: "Marcellus", sans-serif;
+}
+
+/* Global Colors - The following color variables are used throughout the website. Updating them here will change the color scheme of the entire website */
+:root {
+    --background-color: #f1f1f1;
+    /* Background color for the entire website, including individual sections */
+    --default-color: #212529;
+    /* Default color used for the majority of the text content across the entire website */
+    --heading-color: #2d465e;
+    /* Color for headings, subheadings and title throughout the website */
+    --accent-color: #6096B4;
+    /* Accent color that represents your brand on the website. It's used for buttons, links, and other elements that need to stand out */
+    --surface-color: #ffffff;
+    /* The surface color is used as a background of boxed elements within sections, such as cards, icon boxes, or other elements that require a visual separation from the global background. */
+    --contrast-color: #ffffff;
+    /* Contrast color for text, ensuring readability against backgrounds of accent, heading, or default colors. */
+}
+
+/* Nav Menu Colors - The following color variables are used specifically for the navigation menu. They are separate from the global colors to allow for more customization options */
+:root {
+    --nav-color: #212529;
+    /* The default color of the main navmenu links */
+    --nav-hover-color: #6096B4;
+    /* Applied to main navmenu links when they are hovered over or active */
+    --nav-mobile-background-color: #ffffff;
+    /* Used as the background color for mobile navigation menu */
+    --nav-dropdown-background-color: #ffffff;
+    /* Used as the background color for dropdown items that appear when hovering over primary navigation items */
+    --nav-dropdown-color: #212529;
+    /* Used for navigation links of the dropdown items in the navigation menu. */
+    --nav-dropdown-hover-color: #6096B4;
+    /* Similar to --nav-hover-color, this color is applied to dropdown navigation links when they are hovered over. */
+}
+
+/* Color Presets - These classes override global colors when applied to any section or element, providing reuse of the sam color scheme. */
+
+.light-background {
+    --background-color: #f9f9f9;
+    --surface-color: #ffffff;
+}
+
+.dark-background {
+    --background-color: #060606;
+    --default-color: #ffffff;
+    --heading-color: #ffffff;
+    --accent-color: #6096B4;
+    --surface-color: #252525;
+    --contrast-color: #ffffff;
+}
+
+/* Smooth scroll */
+:root {
+    scroll-behavior: smooth;
+}
+
+/*--------------------------------------------------------------
+# General Styling & Shared Classes
+--------------------------------------------------------------*/
+body {
+    color: var(--default-color);
+    background-color: var(--background-color);
+    font-family: var(--default-font);
+}
+
+a {
+    color: var(--accent-color);
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+a:hover {
+    color: color-mix(in srgb, var(--accent-color), transparent 25%);
+    text-decoration: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: var(--heading-color);
+    font-family: var(--heading-font);
+}
+
+/*--------------------------------------------------------------
+# Navigation Menu
+--------------------------------------------------------------*/
+/* Navmenu - Desktop */
+.navbar-glass {
+    background-color: #fff;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    padding: 1rem 0;
+    transition: all 0.3s ease;
+}
+
+.navbar-glass.scrolled {
+    background: #fff;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+}
+
+.logo-icon {
+    width: 45px;
+    height: 45px;
+    background: #fff;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.logo-icon img {
+    width: 90px;
+    height: 90px;
+}
+
+
+.navbar-glass .navbar-brand {
+    color: #6096B4 !important;
+    font-size: 1.2rem;
+}
+
+.nav-pill {
+    color: #6096B4 !important;
+    font-weight: 500;
+    padding: 0.5rem 1rem !important;
+    margin: 0 0.25rem;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+}
+
+.nav-pill:hover {
+    background: #6096B4;
+    color: #fff !important;
+}
+
+.nav-pill.active {
+    background: #6096B4;
+    color: #fff !important;
+    font-weight: 600;
+}
+
+.dropdown-glass {
+    background: #fff;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+    /* border-radius: 1rem; */
+    padding: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+.dropdown-glass .dropdown-item {
+    border-radius: 0.5rem;
+    padding: 0.75rem 1rem;
+    transition: all 0.3s ease;
+}
+
+.dropdown-glass .dropdown-item:hover {
+    background: rgba(67, 94, 190, 0.1);
+    color: #6096B4;
+    transform: translateX(5px);
+}
+
+.btn-primary-glass {
+    background: #fff;
+    border: none;
+    color: #6096B4;
+    padding: 0.5rem 1.5rem;
+    border-radius: 50px;
+    font-weight: 600;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    transition: all 0.3s ease;
+}
+
+.btn-primary-glass:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+}
+
+/* Scroll effect */
+@media (min-width: 992px) {
+    .navbar-glass .nav-pill {
+        position: relative;
+    }
+
+    .navbar-glass .nav-pill::before {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 0;
+        height: 2px;
+        background: #6096B4;
+        transition: width 0.3s ease;
+    }
+
+    .navbar-glass .nav-pill:hover::before,
+    .navbar-glass .nav-pill.active::before {
+        width: 60%;
+    }
+}
+
+/* Mobile Responsive */
+@media (max-width: 991px) {
+    .navbar-glass {
+        background: #fff;
+    }
+
+    .nav-pill {
+        margin: 0.25rem 0;
+    }
+
+    .btn-primary-glass {
+        width: 100%;
+        margin-top: 1rem;
+    }
+}
+
+
+/*--------------------------------------------------------------
+# Global Footer
+--------------------------------------------------------------*/
+.footer {
+    color: var(--default-color);
+    background-color: var(--background-color);
+    font-size: 14px;
+    position: relative;
+}
+
+.footer .footer-top {
+    background-color: color-mix(in srgb, var(--background-color), white 5%);
+    padding-top: 50px;
+}
+
+.footer .footer-about .logo {
+    line-height: 1;
+    margin-bottom: 25px;
+}
+
+.footer .footer-about .logo img {
+    max-height: 40px;
+    margin-right: 6px;
+}
+
+.footer .footer-about .logo span {
+    color: var(--heading-color);
+    font-family: var(--heading-font);
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.footer .footer-about p {
+    font-size: 14px;
+    font-family: var(--heading-font);
+}
+
+.footer h4 {
+    font-size: 16px;
+    font-weight: 600;
+    position: relative;
+    padding-bottom: 12px;
+    margin-bottom: 15px;
+}
+
+.footer h4::after {
+    content: "";
+    position: absolute;
+    display: block;
+    width: 20px;
+    height: 2px;
+    background: var(--accent-color);
+    bottom: 0;
+    left: 0;
+}
+
+.footer .footer-links {
+    margin-bottom: 30px;
+}
+
+.footer .footer-links ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer .footer-links ul i {
+    padding-right: 2px;
+    font-size: 12px;
+    line-height: 0;
+}
+
+.footer .footer-links ul li {
+    padding: 10px 0;
+    display: flex;
+    align-items: center;
+}
+
+.footer .footer-links ul li:first-child {
+    padding-top: 0;
+}
+
+.footer .footer-links ul a {
+    color: color-mix(in srgb, var(--default-color), transparent 30%);
+    display: inline-block;
+    line-height: 1;
+}
+
+.footer .footer-links ul a:hover {
+    color: var(--accent-color);
+}
+
+.footer .footer-contact p {
+    margin-bottom: 5px;
+}
+
+.footer .copyright {
+    padding: 30px 0;
+}
+
+.footer .copyright p {
+    margin-bottom: 0;
+}
+
+.footer .credits {
+    margin-top: 5px;
+    font-size: 13px;
+}
+
+.footer .social-links a {
+    font-size: 18px;
+    display: inline-block;
+    background: color-mix(in srgb, var(--default-color), transparent 92%);
+    color: var(--accent-color);
+    line-height: 1;
+    padding: 8px 0;
+    margin-right: 4px;
+    border-radius: 4px;
+    text-align: center;
+    width: 36px;
+    height: 36px;
+    transition: 0.3s;
+}
+
+.footer .social-links a:hover {
+    color: var(--contrast-color);
+    background: var(--accent-color);
+    text-decoration: none;
+}
+
+/*--------------------------------------------------------------
+# Hero Section
+--------------------------------------------------------------*/
+.hero {
+    padding: 0;
+}
+
+.hero .carousel {
+    width: 100%;
+    min-height: calc(100vh - 100px);
+    padding: 0;
+    margin: 0;
+    background-color: var(--background-color);
+    position: relative;
+}
+
+.hero img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+}
+
+.hero .carousel-item {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    overflow: hidden;
+}
+
+.hero .carousel-item:before {
+    content: "";
+    background: color-mix(in srgb, var(--background-color), transparent 60%);
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+}
+
+.hero .carousel-container {
+    position: absolute;
+    inset: 90px 64px 64px 64px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    z-index: 3;
+}
+
+.hero h2 {
+    margin-bottom: 30px;
+    font-size: 48px;
+    font-weight: 700;
+    animation: fadeInDown 1s both;
+}
+
+#hero-carousel {
+    position: relative;
+}
+
+#hero-carousel::after {
+    content: '';
+    position: absolute;
+    inset: 0; 
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1;
+}
+
+@media (max-width: 768px) {
+    .hero h2 {
+        font-size: 30px;
+    }
+}
+
+.hero p {
+    animation: fadeInDown 1s both 0.2s;
+}
+
+@media (min-width: 1024px) {
+
+    .hero h2,
+    .hero p {
+        max-width: 60%;
+    }
+}
+
+.hero .btn-get-started {
+    color: var(--contrast-color);
+    background: var(--accent-color);
+    font-family: var(--heading-font);
+    font-weight: 500;
+    font-size: 15px;
+    letter-spacing: 1px;
+    display: inline-block;
+    padding: 8px 32px;
+    border-radius: 50px;
+    transition: 0.5s;
+    margin: 10px;
+    animation: fadeInUp 1s both 0.4s;
+}
+
+.hero .btn-get-started:hover {
+    background: color-mix(in srgb, var(--accent-color), transparent 20%);
+}
+
+.hero .carousel-control-prev,
+.hero .carousel-control-next {
+    width: 10%;
+    transition: 0.3s;
+    opacity: 0.5;
+}
+
+.hero .carousel-control-prev:focus,
+.hero .carousel-control-next:focus {
+    opacity: 0.5;
+}
+
+.hero .carousel-control-prev:hover,
+.hero .carousel-control-next:hover {
+    opacity: 0.9;
+}
+
+@media (min-width: 1024px) {
+
+    .hero .carousel-control-prev,
+    .hero .carousel-control-next {
+        width: 5%;
+    }
+}
+
+.hero .carousel-control-next-icon,
+.hero .carousel-control-prev-icon {
+    background: none;
+    font-size: 32px;
+    line-height: 1;
+}
+
+.hero .carousel-indicators {
+    list-style: none;
+}
+
+.hero .carousel-indicators li {
+    cursor: pointer;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 100%, 0);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translate3d(0, -100%, 0);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+/* .bg-gradient-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.misi-list {
+    counter-reset: misi-counter;
+    list-style: none;
+}
+
+.misi-list li {
+    counter-increment: misi-counter;
+    position: relative;
+    padding-left: 2.5rem;
+}
+
+.misi-list li::before {
+    content: counter(misi-counter);
+    position: absolute;
+    left: 0;
+    top: 0;
+    background: #28a745;
+    color: white;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 0.875rem;
+} */
+
+/*--------------------------------------------------------------
+# tentang Section
+--------------------------------------------------------------*/
+.section-lab {
+    background-color: #f9fafb;
+    padding: 80px 0;
+    overflow: hidden;
+}
+
+/* Styling Judul */
+.lab-title {
+    color: #6096B4;
+    font-weight: 700;
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+    line-height: 1.2;
+}
+
+/* Styling Paragraf */
+.lab-text {
+    color: #000;
+    line-height: 1.9;
+    margin-bottom: 2rem;
+    text-align: justify;
+}
+
+/* Styling Gambar & Efek Hover */
+.lab-img-wrapper {
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    height: 350px; 
+    width: 100%;
+    position: relative; 
+}
+
+/* Pastikan Carousel mengisi penuh wrapper */
+.lab-carousel, .carousel-inner, .carousel-item {
+    height: 100%;
+    width: 100%;
+}
+
+/* Gambar di dalam carousel */
+.carousel-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 6s ease; 
+    transform: scale(1); 
+}
+
+/* Efek zoom saat carousel item aktif */
+.carousel-item.active img {
+    transform: scale(1.15);
+}
+
+
+/* Responsiveness Tweaks */
+@media (max-width: 768px) {
+    .section-lab {
+        padding: 40px 0;
+    }
+
+    .lab-title {
+        font-size: 2rem;
+    }
+
+    .lab-img-wrapper {
+        height: 250px;
+    }
+    .carousel-item.active img {
+        transform: scale(1.1);
+    }
+}
+
+/*--------------------------------------------------------------
+# visi misi Section
+--------------------------------------------------------------*/
+.visi-misi-content .card {
+    transition: all 0.3s ease;
+}
+
+.visi-misi-content .card:hover {
+    background-color: #6096B4;
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(35, 35, 35, 0.5) !important;
+}
+
+.visi-misi-content h2 {
+    color: #6096B4;
+    font-weight: 700;
+    font-size: 2.5rem;
+}
+
+.visi-misi-content .card:hover h2 {
+    color: #ffffff;
+    transition: color 0.3s ease;
+}
+
+.visi-misi-content .card:hover p,
+.visi-misi-content .card:hover .lead {
+    color: #ffffff !important;
+    transition: color 0.3s ease;
+}
+
+.visi-misi-content .card:hover .misi-list li {
+    color: #ffffff;
+}
+
+.visi-misi-content .card:hover .misi-list li::marker {
+    color: #ffffff;
+}
+
+/*--------------------------------------------------------------
+# Roadmap Section
+--------------------------------------------------------------*/
+
+.roadmap-section {
+    padding: 60px 0;
+}
+
+.roadmap-title {
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 32px;
+    font-weight: bold;
+}
+
+/* Container timeline */
+.roadmap-timeline {
+    position: relative;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px 0;
+}
+
+/* Garis tengah */
+.roadmap-line {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    transform: translateX(-50%);
+    width: 4px;
+    height: 100%;
+    background: #007bff;
+}
+
+/* Item wrapper */
+.roadmap-item {
+    width: 50%;
+    padding: 20px;
+    position: relative;
+}
+
+/* Boks isi */
+.roadmap-box {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    border-left: 5px solid #007bff;
+    transition: 0.3s;
+}
+
+/* Posisi kiri */
+.roadmap-item.left {
+    left: 0;
+    text-align: right;
+}
+
+/* Posisi kanan */
+.roadmap-item.right {
+    left: 50%;
+    text-align: left;
+}
+
+/* Bullet titik */
+.roadmap-item::before {
+    content: "";
+    position: absolute;
+    top: 35px;
+    width: 18px;
+    height: 18px;
+    background: #fff;
+    border: 4px solid #007bff;
+    border-radius: 50%;
+    z-index: 10;
+}
+
+/* Titik untuk item kiri */
+.roadmap-item.left::before {
+    right: -9px;
+}
+
+/* Titik untuk item kanan */
+.roadmap-item.right::before {
+    left: -9px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 992px) {
+    .roadmap-item {
+        width: 100%;
+        padding-left: 50px;
+        padding-right: 50px;
+    }
+
+    /* Garis tetap di tengah */
+    .roadmap-line {
+        left: 20px;
+        transform: none;
+    }
+
+    /* Semua item jadi kiri */
+    .roadmap-item.left,
+    .roadmap-item.right {
+        left: 0;
+        text-align: left;
+    }
+
+    /* Titik pindah ke kiri */
+    .roadmap-item::before {
+        left: -30px;
+    }
+}
+
+@media (max-width: 576px) {
+    .roadmap-item {
+        padding-left: 35px;
+        padding-right: 10px;
+    }
+
+    .roadmap-item::before {
+        left: -22px;
+    }
+
+    .roadmap-line {
+        left: 15px;
+        width: 3px;
+    }
+}
+
+/*
+|--------------------------------------------------------------------------
+| Resep Tambahan untuk Blog (Tempel di bawah style.css)
+|--------------------------------------------------------------------------
+*/
+
+/* 1. Hero Banner Khusus Blog (Dengan Background Image) */
+.blog-hero-banner {
+    position: relative;
+    padding: 5rem 1.5rem; /* Lebih tinggi dari hero biasa */
+    text-align: center;
+    color: var(--contrast-color);
+    background-color: var(--heading-color); /* Fallback color */
+    overflow: hidden;
+}
+
+/* Overlay gelap agar teks terbaca di atas gambar */
+.blog-hero-banner::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0, 0, 0, 0.6); /* Hitam 60% transparan */
+    z-index: 1;
+}
+
+/* Konten di dalam hero (judul, dll) harus di atas overlay */
+.blog-hero-banner .container {
+    position: relative;
+    z-index: 2;
+}
+
+/* 2. Kartu Artikel Blog */
+.blog-card {
+    border: none;
+    border-radius: 1rem;
+    overflow: hidden;
+    background-color: var(--surface-color);
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+    height: 100%; /* Agar semua kartu sama tinggi */
+    display: flex;
+    flex-direction: column;
+}
+
+.blog-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.15);
+}
+
+.blog-card img {
+    height: 200px;
+    object-fit: cover;
+    width: 100%;
+    transition: transform 0.5s ease;
+}
+
+.blog-card:hover img {
+    transform: scale(1.05); /* Efek zoom gambar saat hover */
+}
+
+.blog-card-body {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.blog-category {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--accent-color);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.blog-title {
+    font-family: var(--heading-font);
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: var(--heading-color);
+    line-height: 1.4;
+}
+
+.blog-title a {
+    color: var(--heading-color);
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.blog-title a:hover {
+    color: var(--accent-color);
+}
+
+.blog-excerpt {
+    font-size: 0.95rem;
+    color: var(--default-color);
+    opacity: 0.8;
+    margin-bottom: 1.5rem;
+    flex-grow: 1; /* Mendorong footer ke bawah */
+}
+
+.blog-footer {
+    border-top: 1px solid rgba(0,0,0,0.05);
+    padding-top: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+    color: #6c757d;
+}
+
+/*--------------------------------------------------------------
+# Stats Section
+--------------------------------------------------------------*/
+.stats i {
+  background-color: var(--surface-color);
+  color: var(--accent-color);
+  box-shadow: 0px 2px 25px rgba(0, 0, 0, 0.1);
+  width: 54px;
+  height: 54px;
+  font-size: 24px;
+  border-radius: 50px;
+  border: 2px solid var(--background-color);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+}
+
+.stats.section {
+    padding-top: 80px; 
+    padding-bottom: 80px;
+}
+
+.stats .stats-item {
+  background-color: var(--surface-color);
+  margin-top: -27px;
+  padding: 30px 30px 25px 30px;
+  width: 100%;
+  position: relative;
+  text-align: center;
+  box-shadow: 0px 2px 35px rgba(0, 0, 0, 0.1);
+  border-radius: 4px;
+  z-index: 0;
+}
+
+.stats .stats-item span {
+  font-size: 36px;
+  display: block;
+  font-weight: 700;
+  color: color-mix(in srgb, var(--default-color), transparent 20%);
+}
+
+.stats .stats-item p {
+  padding: 0;
+  margin: 0;
+  font-family: var(--heading-font);
+  font-size: 16px;
+}
+
+/*
+|--------------------------------------------------------------------------
+| MODUL FOCUS & SCOPE (Dipindahkan dari focus_scope.php)
+|--------------------------------------------------------------------------
+*/
+
+/* 1. Hero Banner Focus (Parallax) */
+.focus-hero-banner {
+    background-image: url('../img/focus-hero-bg.jpg'); /* Ganti dengan path gambar yang sesuai */
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; /* Parallax */
+    position: relative;
+    padding: 4rem 1.5rem;
+    text-align: center;
+    background-color: var(--heading-color);
+}
+
+.focus-hero-banner::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(45, 70, 94, 0.85); /* Overlay Biru Gelap */
+    z-index: 1;
+}
+
+.focus-hero-banner .container {
+    position: relative;
+    z-index: 2;
+}
+
+.focus-hero-banner h1 {
+    font-weight: 700;
+    text-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    color: #ffffff;
+}
+
+/* 2. Style untuk "Fokus Riset" (Pills/Badges) */
+.focus-pill {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    margin: 0.5rem;
+    border: 2px solid var(--accent-color);
+    border-radius: 50px;
+    color: var(--heading-color);
+    font-weight: 500;
+    font-size: 1rem;
+    background-color: white;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    cursor: default;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.focus-pill:hover {
+    background-color: var(--accent-color);
+    color: white;
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 10px 20px rgba(96, 150, 180, 0.3);
+}
+
+/* 3. Style untuk Kartu Lingkup (Scope Cards) */
+.scope-card {
+    background: #fff;
+    padding: 2rem;
+    border-radius: 1rem;
+    box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.05);
+    transition: all 0.3s ease;
+    height: 100%;
+    border-bottom: 4px solid transparent;
+}
+
+.scope-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 1rem 2rem rgba(0,0,0,0.1);
+    border-bottom: 4px solid var(--accent-color);
+}
+
+.scope-icon {
+    width: 60px;
+    height: 60px;
+    background-color: rgba(96, 150, 180, 0.1);
+    color: var(--accent-color);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.75rem;
+    margin-bottom: 1.5rem;
+    transition: transform 0.3s ease;
+}
+
+.scope-card:hover .scope-icon {
+    transform: rotateY(180deg);
+    background-color: var(--accent-color);
+    color: white;
+}
+
+/* 4. Judul Section dengan Garis Bawah */
+.section-title {
+    color: var(--heading-color);
+    font-family: var(--heading-font);
+    font-weight: 700;
+    position: relative;
+    display: inline-block;
+    margin-bottom: 2rem;
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 50%;
+    height: 3px;
+    background: var(--accent-color);
+    margin-top: 5px;
+    border-radius: 2px;
+}
+/*
+|--------------------------------------------------------------------------
+| MODUL:mahasiswa_list sec
+|--------------------------------------------------------------------------
+*/
+
+/* Hero Banner khusus halaman ini (dengan efek overlap ke bawah) */
+.page-hero-banner {
+    background-color: var(--accent-color, #6096B4); 
+    color: var(--contrast-color, #ffffff);
+    padding: 4rem 1.5rem;
+    text-align: center;
+    margin-bottom: -3rem; /* EFEK KUNCI: Membuat konten di bawahnya naik menumpuk banner */
+    padding-bottom: 5rem;
+}
+
+.page-hero-banner h1 {
+    font-family: var(--heading-font);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.page-hero-banner p {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* Container Utama yang 'Naik' ke atas menutupi sebagian banner */
+.main-content-container {
+    position: relative;
+    z-index: 2;
+}
+
+/* Kartu Filter & Pencarian */
+.filter-card {
+    border: none;
+    border-radius: 1rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    background: var(--surface-color, #ffffff);
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+/* --- Student Row Card (Pengganti Tabel) --- */
+.student-row {
+    background: var(--surface-color, #ffffff);
+    border-radius: 1rem;
+    padding: 1rem 1.5rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+    transition: all 0.3s ease;
+    border-left: 5px solid transparent; /* Garis indikator di kiri (default transparan) */
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.student-row:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    border-left-color: var(--accent-color); /* Garis muncul warna biru saat hover */
+}
+
+/* Avatar Mahasiswa */
+.student-avatar img {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #f8f9fa;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* Teks Informasi */
+.student-name {
+    font-weight: 700;
+    font-family: var(--heading-font);
+    color: var(--heading-color);
+    font-size: 1.1rem;
+    margin-bottom: 0;
+}
+
+.student-nim {
+    font-size: 0.85rem;
+    color: #6c757d;
+    display: block;
+}
+
+.student-prodi {
+    font-weight: 500;
+    color: var(--default-color);
+}
+
+/* Badge Status */
+.status-badge {
+    padding: 0.5rem 1rem;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Tombol Panah (Action) */
+.btn-action {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: #f8f9fa;
+    color: var(--accent-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+    text-decoration: none;
+}
+
+.student-row:hover .btn-action {
+    background-color: var(--accent-color);
+    color: #ffffff;
+}
+
+/* Responsiveness untuk Layar Kecil (HP) */
+@media (max-width: 768px) {
+    .student-row { 
+        text-align: center; 
+        justify-content: center; 
+        padding: 1.5rem;
+    }
+    .student-avatar {
+        margin-bottom: 1rem;
+        margin-right: 0 !important;
+    }
+    .student-info, .student-prodi, .student-status { 
+        margin-bottom: 10px; 
+        width: 100%; 
+        text-align: center !important;
+    }
+    .btn-action { 
+        display: none; /* Sembunyikan panah di HP agar tidak sempit */
+    }
+}
+
+/*
+|--------------------------------------------------------------------------
+| GLOBAL COMPONENTS (Hero & Buttons)
+|--------------------------------------------------------------------------
+| Dipindahkan dari recruitment_form.php & mahasiswa_list.php
+*/
+
+/* 1. Page Hero Banner (Biru) */
+.page-hero-banner {
+    background-color: var(--accent-color, #6096B4); 
+    color: var(--contrast-color, #ffffff);
+    padding: 3rem 1.5rem;
+    text-align: center;
+}
+
+.page-hero-banner h1 {
+    font-family: var(--heading-font);
+    color: var(--contrast-color, #ffffff);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.page-hero-banner p {
+    color: var(--contrast-color, #ffffff);
+    opacity: 0.9;
+    font-size: 1.1rem;
+    margin-bottom: 0;
+}
+
+/* 2. Tombol Aksen Kustom (Biru) */
+.btn-custom-accent {
+    background-color: var(--accent-color) !important; /* !important agar menang lawan Bootstrap */
+    border-color: var(--accent-color) !important;
+    color: var(--contrast-color) !important;
+    
+    padding: 0.75rem 1.5rem;
+    font-weight: 500;
+    border-radius: 0.5rem;
+    transition: all 0.3s ease-in-out; 
+    text-decoration: none;
+}
+
+.btn-custom-accent:hover {
+    background-color: color-mix(in srgb, var(--accent-color), black 10%) !important; 
+    border-color: color-mix(in srgb, var(--accent-color), black 10%) !important;
+    color: var(--contrast-color) !important;
+    transform: translateY(-3px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+
+/* CSS Tambahan untuk Tampilan Grid Kartu (Agar tampilan responsif) */
+
+.header {
+    background: linear-gradient(to bottom, #74a5c1, #5f90aa);
+    padding: 60px 20px;
+    text-align: center;
+    font-family: poppins, sans-serif;
+}
+
+.header h1 {
+    color: #ffffff;
+    font-size: 36px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.header p {
+    color: #ffffff;
+    font-size: 16px;
+    margin: 0;
+}
+
+/* TEAM GRID */
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 20px;
+    padding: 50px 0;
+}
+
+/* PROFILE CARD */
+.profile-card {
+    background: #fff;
+    border-radius: 15px;
+    text-align: center;
+    padding: 30px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    transition: 0.3s;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 1.0s ease forwards;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.profile-card:hover {
+    transform: translateY(-5px);
+}
+
+/* IMAGE WRAPPER */
+.img-wrapper {
+    width: 150px;
+    height: 150px;
+    margin: auto;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #eaeaea;
+}
+
+.img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+@media (max-width: 900px) {
+    .team-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .team-grid {
+        grid-template-columns: 1fr;
+    }
+}
